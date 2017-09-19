@@ -19,3 +19,8 @@ val productsMap = products.map(rec => (rec.split(",")(0),rec)).saveAsSequenceFil
 hadoop fs -cat /user/shubhaprasadsamal/SequenceFile/part-00000
 
 hadoop fs -tail /user/shubhaprasadsamal/SequenceFile/part-00000
+
+
+### Read the Sequence File:
+
+val sequenceRead = sc.sequenceFile("/user/shubhaprasadsamal/SequenceFile/",Classof[IntWritable],Classof[Text])
