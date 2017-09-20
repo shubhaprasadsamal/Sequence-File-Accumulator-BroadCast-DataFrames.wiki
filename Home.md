@@ -1,4 +1,4 @@
-### access database and table from Spark:
+### Access database and table from Spark:
 spark-shell
 
 sqlContext.sql("use retail_db")
@@ -23,6 +23,8 @@ Go to home/shubhaprasadsamal/data/sequencefile and try to CAT the files, will se
 
 val productsMapSeqRead = sc.sequenceFile("file:///home/shubhaprasadsamal/data/sequencefile/", classOf[IntWritable], classOf[Text])
 
+val productsMapSeqReadMap = productsMapSeqRead.map(rec => rec._2.toString())
 
+productsMapSeqReadMap.take(10).foreach(println)
 
 
