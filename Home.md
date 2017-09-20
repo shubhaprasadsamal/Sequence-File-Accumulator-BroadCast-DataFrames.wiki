@@ -9,6 +9,7 @@ sqlContext.sql("select * from orders")
 
 
 ### Write a file as Sequence file in SPARK:
+### Sequence file always takes (Key,Value) pair
 
 val products = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/products")
 
@@ -26,5 +27,14 @@ val productsMapSeqRead = sc.sequenceFile("file:///home/shubhaprasadsamal/data/se
 val productsMapSeqReadMap = productsMapSeqRead.map(rec => rec._2.toString())
 
 productsMapSeqReadMap.take(10).foreach(println)
+
+
+### Write into a sequence file without Key:
+
+val products = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/products")
+
+val productsMap = products.map(rec => (NullWritable.get(),rec))
+
+val productsMapSeq = productsMap.saveAsSequenceFile("file:///home/shubhaprasadsamal/data/nullsequencefile/")
 
 
