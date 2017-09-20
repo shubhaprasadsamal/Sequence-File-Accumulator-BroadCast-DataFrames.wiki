@@ -8,7 +8,7 @@ sqlContext.sql("show tables").collect().foreach(println)
 sqlContext.sql("select * from orders")
 
 
-### Write a file as Sequence file:
+### Write a file as Sequence file in SPARK:
 
 val products = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/products")
 
@@ -19,7 +19,7 @@ val productsMapSeq = productsMap.saveAsSequenceFile("file:///home/shubhaprasadsa
 Go to home/shubhaprasadsamal/data/sequencefile and try to CAT the files, will see the file contents with some special character.
 
 
-### Read the sequence file:
+### Read the sequence file in SPARK:
 
 val productsMapSeqRead = sc.sequenceFile("file:///home/shubhaprasadsamal/data/sequencefile/", classOf[IntWritable], classOf[Text])
 
