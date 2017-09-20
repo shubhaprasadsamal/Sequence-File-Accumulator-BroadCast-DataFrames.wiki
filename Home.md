@@ -1,1 +1,28 @@
-Welcome to the Sequence-File-Accumulator-BroadCast-DataFrames wiki!
+### access database and table from Spark:
+spark-shell
+
+sqlContext.sql("use retail_db")
+
+sqlContext.sql("show tables").collect().foreach(println)
+
+sqlContext.sql("select * from orders")
+
+
+### Write a file as Sequence file:
+
+val products = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/products")
+
+val productsMap = products.map(rec => (rec.split(",")(0),rec))
+
+val productsMapSeq = productsMap.saveAsSequenceFile("file:///home/shubhaprasadsamal/data/sequencefile/")
+
+Go to home/shubhaprasadsamal/data/sequencefile and try to CAT the files, will see the file contents with some special character.
+
+
+### Read the sequence file:
+
+val productsMapSeqRead = sc.sequenceFile("file:///home/shubhaprasadsamal/data/sequencefile/", classOf[IntWritable], classOf[Text])
+
+
+
+
