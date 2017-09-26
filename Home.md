@@ -37,7 +37,7 @@ val productsMap = products.map(rec => (NullWritable.get(),rec))
 
 val productsMapSeq = productsMap.saveAsSequenceFile("file:///home/shubhaprasadsamal/data/nullsequencefile/")
 
-### Read the same sequence file without Key:
+### Read the same sequence file without Key: Issue
 
 import org.apache.hadoop.io._
 
@@ -46,3 +46,22 @@ val productsMapSeqRead = sc.sequenceFile("file:///home/shubhaprasadsamal/data/nu
 val productsMapSeqReadMap = productsMapSeqRead.map(rec => rec._2.toString())
 
 productsMapSeqReadMap.take(10).foreach(println)
+
+
+### Write Sequence file using saveAsHadoopFile:
+
+import org.apache.hadoop.io._
+import org.apache.hadoop.mapreduce.lib.outPut._
+
+val products = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/products")
+
+val productsMap = products.map(rec => (new IntWritable(rec.split(",")(0)),new Text(rec)))
+
+produsctsMap.saveAsNewAPIHadoopFile("file:///home/shubhaprasadsamal/data/sequencefile/", classOf[IntWritable], classOf[Text], classOf[sequenceFileOutputFormat[IntWritable,Text]])
+
+### Read the file:
+
+import org.apache.hadoop.mapreduce.lib.inPut._
+
+sc.newAPIHadoopFile("file:///home/shubhaprasadsamal/data/sequencefile/", classOf[sequenceFilInputFormat[IntWritable,Text]], classOf[IntWritable], classOf[Text]).map(rec = > rec.toString()).collect.foreach(println)
+
