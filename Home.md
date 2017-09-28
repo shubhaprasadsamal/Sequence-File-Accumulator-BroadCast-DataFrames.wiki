@@ -51,13 +51,16 @@ productsMapSeqReadMap.take(10).foreach(println)
 ### Write Sequence file using saveAsHadoopFile:
 
 import org.apache.hadoop.io._
+
 import org.apache.hadoop.mapreduce.lib.outPut._
 
 val products = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/products")
 
-val productsMap = products.map(rec => (new IntWritable(rec.split(",")(0)),new Text(rec)))
+val productsMap = products.map(rec =>(new IntWritable(rec.split(",")(0).toInt),new Text(rec)))
 
 produsctsMap.saveAsNewAPIHadoopFile("file:///home/shubhaprasadsamal/data/sequencefile/", classOf[IntWritable], classOf[Text], classOf[sequenceFileOutputFormat[IntWritable,Text]])
+
+val productsMapSeqHadoopFile = productsMap.saveAsNewAPIHadoopFile("file:///home/shubhaprasadsamal/data/SeqHadoopFile/", classOf[IntWritable], classOf[Text], classOf[SequenceFileOutputFormat[IntWritable,Text]])
 
 ### Read the file:
 
