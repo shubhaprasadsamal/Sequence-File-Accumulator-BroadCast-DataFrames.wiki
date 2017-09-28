@@ -52,15 +52,19 @@ productsMapSeqReadMap.take(10).foreach(println)
 
 import org.apache.hadoop.io._
 
-import org.apache.hadoop.mapreduce.lib.outPut._
+import org.apache.hadoop.mapreduce.lib.output._
 
 val products = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/products")
 
 val productsMap = products.map(rec =>(new IntWritable(rec.split(",")(0).toInt),new Text(rec)))
 
-produsctsMap.saveAsNewAPIHadoopFile("file:///home/shubhaprasadsamal/data/sequencefile/", classOf[IntWritable], classOf[Text], classOf[sequenceFileOutputFormat[IntWritable,Text]])
+productsMap.saveAsNewAPIHadoopFile("file:///home/shubhaprasadsamal/data/SeqHadoopFile/", classOf[IntWritable], classOf[Text], classOf[SequenceFileOutputFormat[IntWritable,Text]])
 
-val productsMapSeqHadoopFile = productsMap.saveAsNewAPIHadoopFile("file:///home/shubhaprasadsamal/data/SeqHadoopFile/", classOf[IntWritable], classOf[Text], classOf[SequenceFileOutputFormat[IntWritable,Text]])
+cd /home/shubhaprasadsamal/data/
+
+cd SeqHadoopFile
+
+cat part-r-00000
 
 ### Read the file:
 
