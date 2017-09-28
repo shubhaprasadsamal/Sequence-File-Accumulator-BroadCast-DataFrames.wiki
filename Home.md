@@ -68,7 +68,10 @@ cat part-r-00000
 
 ### Read the file:
 
-import org.apache.hadoop.mapreduce.lib.inPut._
+import org.apache.hadoop.mapreduce.lib.input._
 
-sc.newAPIHadoopFile("file:///home/shubhaprasadsamal/data/sequencefile/", classOf[sequenceFilInputFormat[IntWritable,Text]], classOf[IntWritable], classOf[Text]).map(rec = > rec.toString()).collect.foreach(println)
+val productsMapreadSeqHadoopFile = sc.newAPIHadoopFile("file:///home/shubhaprasadsamal/data/SeqHadoopFile", classOf[SequenceFileInputFormat[IntWritable,Text]], classOf[IntWritable], classOf[Text])
 
+val readFile = productsMapreadSeqHadoopFile.map(rec => rec._1.toString())
+
+readFile.take(5).foreach(println)
