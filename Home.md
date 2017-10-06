@@ -97,9 +97,13 @@ res0: Int = 0
 
 
 val Acc = sc.accumulator(0,"Products Map Count")
+
 val productsMap = products.map(rec =>{
+
      | Acc+=1
+
      | (rec.split(",")(0).toInt,rec)
+
      | })
 
 
