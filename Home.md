@@ -99,7 +99,7 @@ val Acc = sc.accumulator(0,"Products Map Count")
 val productsMap = products.map(rec =>{
      | Acc+=1
      | (rec.split(",")(0).toInt,rec)
-     | }).###take(10).foreach(println)
+     | }). ### take(10).foreach(println)
 
 
 Acc
