@@ -93,13 +93,27 @@ scala> acc
 res0: Int = 0
 
 
-With using Accumulator:
+### With using Accumulator but not executing the Task:
+
 
 val Acc = sc.accumulator(0,"Products Map Count")
 val productsMap = products.map(rec =>{
      | Acc+=1
      | (rec.split(",")(0).toInt,rec)
-     | }). ### take(10).foreach(println)
+     | })
+
+
+Acc
+res3: org.apache.spark.Accumulator[Int] = 0
+
+### With using Accumulator and executing the Task:
+
+
+val Acc = sc.accumulator(0,"Products Map Count")
+val productsMap = products.map(rec =>{
+     | Acc+=1
+     | (rec.split(",")(0).toInt,rec)
+     | }).take(10).foreach(println)             ---- take()/collect() will execute the task
 
 
 Acc
