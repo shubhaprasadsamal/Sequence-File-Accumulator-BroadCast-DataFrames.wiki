@@ -110,9 +110,13 @@ res3: org.apache.spark.Accumulator[Int] = 0
 
 
 val Acc = sc.accumulator(0,"Products Map Count")
+
 val productsMap = products.map(rec =>{
+
      | Acc+=1
+
      | (rec.split(",")(0).toInt,rec)
+
      | }).take(10).foreach(println)             ---- take()/collect() will execute the task
 
 
