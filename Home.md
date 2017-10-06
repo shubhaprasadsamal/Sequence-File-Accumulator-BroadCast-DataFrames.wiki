@@ -100,5 +100,7 @@ val productsMap = products.map(rec =>{
      | Acc+=1
      | (rec.split(",")(0).toInt,rec)
      | }).###take(10).foreach(println)
+
+
 Acc
 res3: org.apache.spark.Accumulator[Int] = 10
